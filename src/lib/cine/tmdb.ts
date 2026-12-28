@@ -40,7 +40,7 @@ export function tmdbRequest(data: CatalogRequest, key: string, now = Date.now())
     url.searchParams.set('with_origin_country', 'BR');
     url.searchParams.set('sort_by', 'popularity.desc');
     url.searchParams.set('include_adult', 'false');
-    if (data.section === 'series') { url.searchParams.set('without_genres', '10767|10763'); url.searchParams.set('vote_count.gte', '5'); }
+    if (data.section === 'series') { url.searchParams.set('without_genres', '10767|10763'); url.searchParams.set('vote_count.gte', '3'); url.searchParams.set('air_date.gte', isoDay(now - 365 * 86400000)); }
     else { url.searchParams.set('primary_release_date.gte', isoDay(now - 3 * 365 * 86400000)); url.searchParams.set('primary_release_date.lte', isoDay(now)); url.searchParams.set('vote_count.gte', '10'); }
   } else if (data.section === 'top_movies' || data.section === 'top_tv') {
     url.searchParams.set('watch_region', 'BR');
