@@ -36,6 +36,8 @@ export function tmdbRequest(data: CatalogRequest, key: string, now = Date.now())
   if (path === 'discover/movie' || path === 'search/multi' || path.startsWith('movie/')) url.searchParams.set('region', 'BR');
   if (data.section === 'top_movies' || data.section === 'top_tv') {
     url.searchParams.set('watch_region', 'BR');
+    // Main services Brazilians actually use: Netflix, Prime Video, Disney+, HBO Max, Globoplay, Apple TV, Paramount+.
+    url.searchParams.set('with_watch_providers', '8|119|337|1899|307|350|531');
     url.searchParams.set('with_watch_monetization_types', data.section === 'top_tv' ? 'flatrate|free|ads' : 'flatrate|free|ads|rent');
     url.searchParams.set('sort_by', 'popularity.desc');
     url.searchParams.set('include_adult', 'false');
