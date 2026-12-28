@@ -71,6 +71,8 @@ O Letterboxd é ótimo para filmes, mas deixa lacunas que o CineAnjos quer preen
 - **Logo 3D animada** no destaque da home (Three.js / React Three Fiber)
 - **Ingresso dourado 3D** ao registrar um filme
 - 3D carregado sob demanda, versão estática em aparelhos fracos e respeito ao "reduzir movimento"
+- **Visual Neon Noir** (dez/2026): cabeçalho de vidro que encolhe ao rolar, destaque em carrossel com deslize no celular, trilhos de pôsteres arrastáveis, **Top 10 da semana** com números gigantes, seções que surgem ao rolar
+- **Feito para o celular**: barra de navegação flutuante com busca no centro, janelas que sobem de baixo (bottom sheet), reações com explosão de partículas e vibração leve
 
 ### Fase 5 — Tempo real
 - Feed ao vivo
