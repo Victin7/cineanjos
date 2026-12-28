@@ -82,6 +82,9 @@ O Letterboxd é ótimo para filmes, mas deixa lacunas que o CineAnjos quer preen
 - **Prévia ao segurar o pôster** (ou botão ⓘ no computador): sinopse, notas, onde assistir e ações sem sair da lista (inspirado na Netflix)
 - **Escolha do dia**: um título bem avaliado por dia, igual para todos, com "por que ver" (inspirado no MUBI)
 - **Continuar assistindo**: suas séries em andamento com o último episódio visto (para quem ficou sem o TV Time)
+- **Em cartaz de verdade**: só filmes lançados nos cinemas do Brasil nas últimas 5 semanas (sem relançamentos de clássicos)
+- **Top 10 filmes no Brasil** e **Top 10 séries no Brasil**: o que está em alta na Netflix, Prime, Disney+, HBO Max, Globoplay, Apple TV e Paramount+
+- **Stories que levam ao site**: QR code na imagem, link da review copiado automaticamente e passo a passo da figurinha Link do Instagram
 - **Login com Google** ou e-mail, numa tela nova com parede de pôsteres, username verificado ao vivo, medidor de força da senha e "esqueci minha senha"; páginas de Privacidade e Termos de Uso
 
 ### Fase 5 — Tempo real
