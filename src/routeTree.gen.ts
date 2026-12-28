@@ -15,6 +15,8 @@ import { Route as AuthRouteImport } from './routes/auth'
 import { Route as BuscaRouteImport } from './routes/busca'
 import { Route as EstreiasRouteImport } from './routes/estreias'
 import { Route as FeedRouteImport } from './routes/feed'
+import { Route as PrivacidadeRouteImport } from './routes/privacidade'
+import { Route as TermosRouteImport } from './routes/termos'
 import { Route as AuthenticatedConfiguracoesRouteImport } from './routes/_authenticated/configuracoes'
 import { Route as UUsernameRouteImport } from './routes/u.$username'
 import { Route as TituloTypeIdRouteImport } from './routes/titulo.$type.$id'
@@ -50,6 +52,16 @@ const FeedRoute = FeedRouteImport.update({
   path: '/feed',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PrivacidadeRoute = PrivacidadeRouteImport.update({
+  id: '/privacidade',
+  path: '/privacidade',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TermosRoute = TermosRouteImport.update({
+  id: '/termos',
+  path: '/termos',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AuthenticatedConfiguracoesRoute =
   AuthenticatedConfiguracoesRouteImport.update({
     id: '/configuracoes',
@@ -83,6 +95,8 @@ export interface FileRoutesByFullPath {
   '/busca': typeof BuscaRoute
   '/estreias': typeof EstreiasRoute
   '/feed': typeof FeedRoute
+  '/privacidade': typeof PrivacidadeRoute
+  '/termos': typeof TermosRoute
   '/configuracoes': typeof AuthenticatedConfiguracoesRoute
   '/u/$username': typeof UUsernameRouteWithChildren
   '/titulo/$type/$id': typeof TituloTypeIdRoute
@@ -95,6 +109,8 @@ export interface FileRoutesByTo {
   '/busca': typeof BuscaRoute
   '/estreias': typeof EstreiasRoute
   '/feed': typeof FeedRoute
+  '/privacidade': typeof PrivacidadeRoute
+  '/termos': typeof TermosRoute
   '/configuracoes': typeof AuthenticatedConfiguracoesRoute
   '/u/$username': typeof UUsernameRouteWithChildren
   '/titulo/$type/$id': typeof TituloTypeIdRoute
@@ -109,6 +125,8 @@ export interface FileRoutesById {
   '/busca': typeof BuscaRoute
   '/estreias': typeof EstreiasRoute
   '/feed': typeof FeedRoute
+  '/privacidade': typeof PrivacidadeRoute
+  '/termos': typeof TermosRoute
   '/_authenticated/configuracoes': typeof AuthenticatedConfiguracoesRoute
   '/u/$username': typeof UUsernameRouteWithChildren
   '/titulo/$type/$id': typeof TituloTypeIdRoute
@@ -123,6 +141,8 @@ export interface FileRouteTypes {
     | '/busca'
     | '/estreias'
     | '/feed'
+    | '/privacidade'
+    | '/termos'
     | '/configuracoes'
     | '/u/$username'
     | '/titulo/$type/$id'
@@ -135,6 +155,8 @@ export interface FileRouteTypes {
     | '/busca'
     | '/estreias'
     | '/feed'
+    | '/privacidade'
+    | '/termos'
     | '/configuracoes'
     | '/u/$username'
     | '/titulo/$type/$id'
@@ -148,6 +170,8 @@ export interface FileRouteTypes {
     | '/busca'
     | '/estreias'
     | '/feed'
+    | '/privacidade'
+    | '/termos'
     | '/_authenticated/configuracoes'
     | '/u/$username'
     | '/titulo/$type/$id'
@@ -162,6 +186,8 @@ export interface RootRouteChildren {
   BuscaRoute: typeof BuscaRoute
   EstreiasRoute: typeof EstreiasRoute
   FeedRoute: typeof FeedRoute
+  PrivacidadeRoute: typeof PrivacidadeRoute
+  TermosRoute: typeof TermosRoute
   UUsernameRoute: typeof UUsernameRouteWithChildren
   TituloTypeIdRoute: typeof TituloTypeIdRoute
 }
@@ -208,6 +234,20 @@ declare module '@tanstack/react-router' {
       path: '/feed'
       fullPath: '/feed'
       preLoaderRoute: typeof FeedRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/privacidade': {
+      id: '/privacidade'
+      path: '/privacidade'
+      fullPath: '/privacidade'
+      preLoaderRoute: typeof PrivacidadeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/termos': {
+      id: '/termos'
+      path: '/termos'
+      fullPath: '/termos'
+      preLoaderRoute: typeof TermosRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/_authenticated/configuracoes': {
@@ -280,6 +320,8 @@ const rootRouteChildren: RootRouteChildren = {
   BuscaRoute: BuscaRoute,
   EstreiasRoute: EstreiasRoute,
   FeedRoute: FeedRoute,
+  PrivacidadeRoute: PrivacidadeRoute,
+  TermosRoute: TermosRoute,
   UUsernameRoute: UUsernameRouteWithChildren,
   TituloTypeIdRoute: TituloTypeIdRoute,
 }

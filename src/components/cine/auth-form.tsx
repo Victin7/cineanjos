@@ -79,7 +79,7 @@ export function AuthForm({modal=false,onClose,initialMode='login'}:{modal?:boole
       <Button type="submit" size="lg" className="btn-glow w-full" disabled={!!pending||(mode==='signup'&&userState==='taken')}>{pending==='email'?<Loader2 className="animate-spin"/>:null}{mode==='signup'?t('Criar minha conta'):mode==='forgot'?t('Enviar link'):mode==='reset'?t('Salvar nova senha'):t('Entrar')}{!pending&&<ArrowRight/>}</Button>
     </form>
     {mode==='forgot'&&<button type="button" className="auth-back" onClick={()=>setMode('login')}>{t('Voltar para o login')}</button>}
-    {mode==='signup'&&<p className="auth-legal">{t('Ao criar a conta você concorda em usar o CineAnjos com respeito e sem spoilers sem aviso. 🎬')}</p>}
+    {(mode==='signup'||mode==='login')&&<p className="auth-legal">{t('Ao continuar, você concorda com os')} <a href="/termos">{t('Termos de Uso')}</a> {t('e a')} <a href="/privacidade">{t('Política de Privacidade')}</a>.</p>}
   </div>;
 
   if(modal)return createPortal(<div className="modal-overlay auth-overlay" onClick={onClose}>{card}</div>,document.body);
