@@ -317,3 +317,5 @@ body{background:
   .services-cta>span:not(.services-cta-logos){grid-area:text}.services-cta>svg{grid-area:arrow;margin:0}
   .services-cta strong{font-size:15px}
 }
+.story-steps{list-style:none;margin:18px 0 0;padding:14px;border-radius:14px;background:var(--glass);border:1px solid var(--glass-border);display:flex;flex-direction:column;gap:10px;font-size:13px;line-height:1.45}
+.story-steps li{display:flex;gap:10px;align-items:flex-start}.story-steps b{flex-shrink:0;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:12px;background:var(--grad);color:var(--primary-foreground)}

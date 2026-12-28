@@ -1,5 +1,12 @@
 import {image} from './types';
-import {storyExcerpt,STORY_WIDTH,STORY_HEIGHT,SITE_HOST,type StoryData} from './story';
+import QRCode from 'qrcode';
+import {storyExcerpt,STORY_WIDTH,STORY_HEIGHT,SITE_HOST,reviewLink,type StoryData} from './story';
+/** Draws a scannable QR code that opens the review on the site. */
+function drawQr(ctx:CanvasRenderingContext2D,text:string,x:number,y:number,size:number,fg:string){
+  const qr=QRCode.create(text,{errorCorrectionLevel:'M'});const n=qr.modules.size;const pad=14;const cell=(size-pad*2)/n;
+  ctx.fillStyle='#ffffff';ctx.beginPath();ctx.roundRect(x,y,size,size,18);ctx.fill();ctx.fillStyle=fg;
+  for(let r=0;r<n;r++)for(let c=0;c<n;c++)if(qr.modules.get(r,c))ctx.fillRect(x+pad+c*cell,y+pad+r*cell,Math.ceil(cell),Math.ceil(cell));
+}
 
 async function loadImage(url:string|undefined):Promise<HTMLImageElement|null> {
   if(!url)return null;
@@ -39,7 +46,7 @@ export async function renderStory(data:StoryData,layout:StoryLayout='classic'):P
   if(data.poster_path&&!poster)throw new Error('Não foi possível carregar o pôster. Tente novamente.');
   ctx.fillStyle=background;ctx.fillRect(0,0,STORY_WIDTH,STORY_HEIGHT);
   if(backdrop){ctx.save();ctx.filter='blur(28px)';cover(ctx,backdrop,-40,-40,1160,2000);ctx.restore();ctx.globalAlpha=.86;ctx.fillStyle=background;ctx.fillRect(0,0,1080,1920);ctx.globalAlpha=1;}
-  ctx.textAlign='center';ctx.font='800 50px Manrope';ctx.fillStyle=foreground;ctx.fillText('CineAnjos',540,130);
+  ctx.textAlign='center';ctx.font='800 50px Sora, Manrope';ctx.fillStyle=foreground;ctx.fillText('CineAnjos',540,130);
   ctx.strokeStyle=gold;ctx.lineWidth=5;ctx.beginPath();ctx.ellipse(653,69,23,8,-.25,0,Math.PI*2);ctx.stroke();
   if(layout==='ticket'){
     // Golden ticket frame matching the 3D ticket shown after logging.
@@ -69,6 +76,8 @@ export async function renderStory(data:StoryData,layout:StoryLayout='classic'):P
   if(avatar){ctx.save();ctx.beginPath();ctx.arc(540,avatarY,44,0,Math.PI*2);ctx.clip();cover(ctx,avatar,496,avatarY-44,88,88);ctx.restore();}
   else{ctx.beginPath();ctx.arc(540,avatarY,44,0,Math.PI*2);ctx.fillStyle=gold;ctx.fill();ctx.fillStyle=background;ctx.font='700 38px Manrope';ctx.fillText(data.username.slice(0,1).toUpperCase(),540,avatarY+13);}
   ctx.fillStyle=foreground;ctx.font='600 32px "DM Sans"';ctx.fillText('@'+data.username,540,1770);
-  ctx.fillStyle=gold;ctx.font='500 25px "DM Sans"';ctx.fillText(SITE_HOST,540,1850);
+  // Link bar + QR: in Instagram the link sticker is what makes it tappable; the QR works anywhere.
+  ctx.fillStyle=gold;ctx.font='600 26px "DM Sans"';ctx.fillText('↗ '+SITE_HOST,540,1850);
+  try{drawQr(ctx,reviewLink(data.username,data.logId),878,1648,150,'#0a1222');ctx.fillStyle=muted;ctx.font='500 20px "DM Sans"';ctx.fillText('Leia a review',953,1830);}catch{/* QR is optional */}
   return new Promise((resolve,reject)=>canvas.toBlob(blob=>blob?resolve(blob):reject(new Error('Não foi possível gerar a imagem.')),'image/png'));
 }

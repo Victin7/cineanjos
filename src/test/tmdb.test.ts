@@ -14,7 +14,9 @@ describe('TMDB request rules', () => {
     expect(request.headers['Authorization']).toBeUndefined();
   });
   it.each([
-    [{ kind: 'home', section: 'cinema' }, '/3/movie/now_playing'],
+    [{ kind: 'home', section: 'cinema' }, '/3/discover/movie'],
+    [{ kind: 'home', section: 'top_movies' }, '/3/discover/movie'],
+    [{ kind: 'home', section: 'top_tv' }, '/3/discover/tv'],
     [{ kind: 'home', section: 'trending' }, '/3/trending/all/week'],
     [{ kind: 'home', section: 'series' }, '/3/tv/popular'],
     [{ kind: 'search', query: 'Cidade de Deus' }, '/3/search/multi'],
@@ -24,7 +26,7 @@ describe('TMDB request rules', () => {
     const { url } = tmdbRequest(requestSchema.parse(input), 'test-key');
     expect(url.pathname).toBe(path);
     expect(url.searchParams.get('language')).toBe('pt-BR');
-    if (path.includes('/movie/') || path.includes('/search/')) expect(url.searchParams.get('region')).toBe('BR');
+    if (path.includes('/movie/') || path.includes('/search/') || path === '/3/discover/movie') expect(url.searchParams.get('region')).toBe('BR');
     if (path === '/3/search/multi') expect(url.searchParams.get('query')).toBe('Cidade de Deus');
     if (input.kind === 'detail') expect(url.searchParams.get('append_to_response')).toBe('credits,watch/providers,videos,translations,release_dates');
   });
@@ -49,6 +51,26 @@ describe('TMDB request rules', () => {
     } } }, { kind: 'detail', type: 'movie', id: 550 });
     expect(result[0]?.['watch/providers']?.results.BR?.flatrate?.[0]?.provider_name).toBe('Netflix');
     expect(result[0]?.['watch/providers']?.results.BR?.link).toContain('locale=BR');
+  });
+});
+describe('Em cartaz', () => {
+  it('pede só lançamentos nos cinemas do Brasil nas últimas semanas', () => {
+    const now = Date.parse('2026-12-28T15:00:00Z');
+    const { url } = tmdbRequest({ kind: 'home', section: 'cinema' }, 'k', now);
+    expect(url.searchParams.get('region')).toBe('BR');
+    expect(url.searchParams.get('with_release_type')).toBe('3|2');
+    expect(url.searchParams.get('release_date.gte')).toBe('2026-11-23');
+    expect(url.searchParams.get('release_date.lte')).toBe('2026-12-29');
+  });
+});
+describe('Top 10 do Brasil', () => {
+  it('ranqueia o que está nos streamings do Brasil', () => {
+    const tv = tmdbRequest({ kind: 'home', section: 'top_tv' }, 'k', Date.parse('2026-12-28T15:00:00Z')).url;
+    expect(tv.searchParams.get('watch_region')).toBe('BR');
+    expect(tv.searchParams.get('air_date.gte')).toBe('2026-11-13');
+    const mv = tmdbRequest({ kind: 'home', section: 'top_movies' }, 'k').url;
+    expect(mv.searchParams.get('watch_region')).toBe('BR');
+    expect(mv.searchParams.get('with_release_type')).toBeNull();
   });
 });
 describe('TMDB locale rules', () => {

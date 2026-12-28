@@ -7,7 +7,7 @@ export const requestSchema = z.object({
   query: z.string().trim().max(120).optional(),
   id: z.number().int().positive().optional(),
   type: z.enum(['movie', 'tv']).optional(),
-  section: z.enum(['cinema', 'trending', 'series']).optional(),
+  section: z.enum(['cinema', 'trending', 'series', 'top_movies', 'top_tv']).optional(),
   locale: z.enum(['pt-BR', 'en', 'es']).optional(),
 }).refine(v => v.kind !== 'detail' || (v.id !== undefined && v.type !== undefined), 'Título inválido');
 export type CatalogRequest = z.infer<typeof requestSchema>;
@@ -18,15 +18,36 @@ export function cacheFresh(updatedAt: string, ttl: number, now = Date.now()) {
   const age = now - Date.parse(updatedAt);
   return age >= 0 && age < ttl;
 }
-export function tmdbRequest(data: CatalogRequest, key: string) {
+/** How long a film usually stays in Brazilian cinemas after its BR release. */
+export const IN_THEATERS_DAYS = 35;
+const isoDay = (ms: number) => new Date(ms).toISOString().slice(0, 10);
+export function tmdbRequest(data: CatalogRequest, key: string, now = Date.now()) {
   let path = 'trending/all/week';
   if (data.kind === 'search') path = 'search/multi';
   else if (data.kind === 'detail') path = `${data.type}/${data.id}`;
-  else if (data.section === 'cinema') path = 'movie/now_playing';
+  // "Em cartaz": only films with a Brazilian theatrical release in the last few weeks, not TMDB's loose now_playing list.
+  else if (data.section === 'cinema') path = 'discover/movie';
   else if (data.section === 'series') path = 'tv/popular';
+  // Top 10 do Brasil: TMDB has no per-country chart, so rank what is on Brazilian streaming right now.
+  else if (data.section === 'top_movies') path = 'discover/movie';
+  else if (data.section === 'top_tv') path = 'discover/tv';
   const url = new URL(`https://api.themoviedb.org/3/${path}`);
   url.searchParams.set('language', providerLocale(resolveLocale(data.locale)));
-  if (path === 'movie/now_playing' || path === 'search/multi' || path.startsWith('movie/')) url.searchParams.set('region', 'BR');
+  if (path === 'discover/movie' || path === 'search/multi' || path.startsWith('movie/')) url.searchParams.set('region', 'BR');
+  if (data.section === 'top_movies' || data.section === 'top_tv') {
+    url.searchParams.set('watch_region', 'BR');
+    url.searchParams.set('with_watch_monetization_types', data.section === 'top_tv' ? 'flatrate|free|ads' : 'flatrate|free|ads|rent');
+    url.searchParams.set('sort_by', 'popularity.desc');
+    url.searchParams.set('include_adult', 'false');
+    if (data.section === 'top_movies') { url.searchParams.set('primary_release_date.gte', isoDay(now - 540 * 86400000)); url.searchParams.set('vote_count.gte', '50'); }
+    else { url.searchParams.set('air_date.gte', isoDay(now - 45 * 86400000)); url.searchParams.set('vote_count.gte', '30'); url.searchParams.set('without_genres', '10767|10763'); }
+  } else if (path === 'discover/movie') {
+    url.searchParams.set('with_release_type', '3|2');
+    url.searchParams.set('release_date.gte', isoDay(now - IN_THEATERS_DAYS * 86400000));
+    url.searchParams.set('release_date.lte', isoDay(now + 86400000));
+    url.searchParams.set('sort_by', 'popularity.desc');
+    url.searchParams.set('include_adult', 'false');
+  }
   if (data.kind === 'search') url.searchParams.set('query', data.query || '');
   if (data.kind === 'detail') url.searchParams.set('append_to_response', 'credits,watch/providers,videos,translations,release_dates');
   const headers: Record<string, string> = {};
@@ -47,7 +68,7 @@ export function normalizeTitles(payload: unknown, data: CatalogRequest): Title[]
     const parsed = rawTitle.safeParse(value);
     if (!parsed.success || parsed.data.media_type === 'person') return [];
     const t = parsed.data;
-    const media_type = t.media_type === 'tv' || data.type === 'tv' || data.section === 'series' ? 'tv' : 'movie';
+    const media_type = t.media_type === 'tv' || data.type === 'tv' || data.section === 'series' || data.section === 'top_tv' ? 'tv' : 'movie';
     const title = t.title || t.name;
     if (!title) return [];
     return [{ ...t, title, media_type, year: Number((t.release_date || t.first_air_date || '').slice(0, 4)),
