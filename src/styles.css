@@ -34,7 +34,7 @@ body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:39;op
 @media(max-width:600px){.hero{min-height:min(74svh,640px)}.hero-content{padding-top:22px;padding-bottom:32px}.hero-logo{width:100px;height:100px}.hero-description{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}.hero h1{margin-top:14px}.hero-layout>div{min-width:0}}
 @media(min-width:1024px){.hero-layout{flex-direction:row-reverse;align-items:center;justify-content:space-between}.hero-logo{width:340px;height:340px}.hero h1{font-size:64px}}
 .detail-backdrop{height:min(70vh,560px)}.detail-backdrop::after{background:linear-gradient(0deg,var(--background) 3%,transparent 60%),linear-gradient(90deg,color-mix(in oklab,var(--background) 70%,transparent),transparent 60%)}
-main{animation:page-in .45s ease-out both}
+main{animation:page-in .45s ease-out backwards}
 @keyframes page-in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 .poster-grid>*{animation:page-in .5s ease-out both}
 .poster-grid>*:nth-child(2){animation-delay:.05s}.poster-grid>*:nth-child(3){animation-delay:.1s}.poster-grid>*:nth-child(4){animation-delay:.15s}.poster-grid>*:nth-child(5){animation-delay:.2s}.poster-grid>*:nth-child(6){animation-delay:.25s}.poster-grid>*:nth-child(n+7){animation-delay:.3s}

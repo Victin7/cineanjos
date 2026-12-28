@@ -1,4 +1,4 @@
-import {useEffect,useState,useSyncExternalStore} from 'react';
+import {useEffect,useState,useSyncExternalStore} from 'react';import {createPortal} from 'react-dom';
 import {useTranslation} from 'react-i18next';
 import {useQuery} from '@tanstack/react-query';
 import {Link} from '@tanstack/react-router';
@@ -45,12 +45,12 @@ export function ServicesPicker({onClose}:{onClose:()=>void}){
   useTranslation();const {data:services,isLoading}=useServices();const {ids,set}=useMyServices();const [sel,setSel]=useState<number[]>(ids);
   useEffect(()=>{const f=(e:KeyboardEvent)=>{if(e.key==='Escape')onClose();};window.addEventListener('keydown',f);return()=>window.removeEventListener('keydown',f);},[onClose]);
   const toggle=(id:number)=>{haptic();setSel(s=>s.includes(id)?s.filter(x=>x!==id):[...s,id]);};
-  return <div className="modal-overlay" onClick={onClose}><div className="modal" role="dialog" aria-modal="true" aria-label={t('Meus streamings')} onClick={e=>e.stopPropagation()}>
+  return createPortal(<div className="modal-overlay" onClick={onClose}><div className="modal" role="dialog" aria-modal="true" aria-label={t('Meus streamings')} onClick={e=>e.stopPropagation()}>
     <div className="flex items-center justify-between mb-2"><h2 className="text-xl font-bold">{t('Meus streamings')}</h2><Button variant="ghost" size="icon" aria-label={t('Fechar')} onClick={onClose}><X/></Button></div>
     <p className="text-sm text-muted-foreground mb-5">{t('Marque o que você assina. Vamos destacar onde assistir e montar uma fileira só com o que está nos seus serviços.')}</p>
     {isLoading?<p className="text-sm text-muted-foreground">{t('Carregando…')}</p>:<div className="services-grid">{(services||[]).map((s:Service)=><button key={s.id} type="button" className="service-tile" aria-pressed={sel.includes(s.id)} onClick={()=>toggle(s.id)}><img src={image(s.logo,'w92')} alt="" width={48} height={48}/><span>{s.name}</span>{sel.includes(s.id)&&<i><Check size={12}/></i>}</button>)}</div>}
     <Button className="btn-glow w-full mt-6" onClick={()=>{set(sel);onClose();}}>{t('Salvar')}</Button>
-  </div></div>;
+  </div></div>,document.body);
 }
 
 /** Home row: popular titles available on the services you subscribe to. */
