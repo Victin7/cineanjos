@@ -4,14 +4,14 @@ import {Environment,Lightformer,Sparkles} from '@react-three/drei';
 import {useEffect,useMemo,useRef} from 'react';
 import * as THREE from 'three';
 
-const GOLD='#e0b44c';const WARM='#ffcf70';
+const GOLD='#4aa8ff';const WARM='#6fd0ff';
 const SPIN=0.25;const POINTER_TILT=0.35;const FOLLOW=3;
 
 function filmTexture() {
   const c=document.createElement('canvas');c.width=1024;c.height=64;const x=c.getContext('2d');if(!x)return null;
-  x.fillStyle='#120f0a';x.fillRect(0,0,1024,64);x.fillStyle=GOLD;
+  x.fillStyle='#080f1d';x.fillRect(0,0,1024,64);x.fillStyle=GOLD;
   for(let i=0;i<1024;i+=32){x.fillRect(i+8,6,16,10);x.fillRect(i+8,48,16,10);}
-  x.fillStyle='#2a2112';for(let i=0;i<1024;i+=128)x.fillRect(i+4,20,120,24);
+  x.fillStyle='#0f1a2e';for(let i=0;i<1024;i+=128)x.fillRect(i+4,20,120,24);
   const t=new THREE.CanvasTexture(c);t.wrapS=THREE.RepeatWrapping;t.colorSpace=THREE.SRGBColorSpace;return t;
 }
 
@@ -37,8 +37,8 @@ function Logo({tilt}:{tilt:{current:{x:number;y:number}}}) {
 }
 
 function Lights() {
-  return <><ambientLight intensity={0.25}/><directionalLight position={[3,4,5]} intensity={2.2} color="#ffe2a8"/><pointLight position={[-3,-1,2]} intensity={8} color="#ff9a3c"/>
-    <Environment resolution={64}><Lightformer intensity={2.2} position={[0,4,2]} scale={[8,4,1]} color="#fff1cf"/><Lightformer intensity={1.2} position={[-4,0,1]} rotation-y={Math.PI/2} scale={[8,1,1]} color="#ffb347"/><Lightformer intensity={0.8} position={[4,-1,1]} rotation-y={-Math.PI/2} scale={[6,1,1]}/></Environment></>;
+  return <><ambientLight intensity={0.25}/><directionalLight position={[3,4,5]} intensity={2.2} color="#bfe8ff"/><pointLight position={[-3,-1,2]} intensity={8} color="#2b7bff"/>
+    <Environment resolution={64}><Lightformer intensity={2.2} position={[0,4,2]} scale={[8,4,1]} color="#e6f6ff"/><Lightformer intensity={1.2} position={[-4,0,1]} rotation-y={Math.PI/2} scale={[8,1,1]} color="#3aa0ff"/><Lightformer intensity={0.8} position={[4,-1,1]} rotation-y={-Math.PI/2} scale={[6,1,1]}/></Environment></>;
 }
 
 export default function Logo3D({active,label}:{active:boolean;label:string}) {
@@ -61,16 +61,16 @@ function useTicketTexture(info:TicketInfo) {
   useEffect(()=>{
     let live=true;const {c,t}=tex;const x=c.getContext('2d');if(!x)return;
     const draw=(img?:HTMLImageElement)=>{
-      const g=x.createLinearGradient(0,0,1024,512);g.addColorStop(0,'#f3cf6d');g.addColorStop(.5,'#c8932f');g.addColorStop(1,'#f0c55e');
-      x.fillStyle=g;x.fillRect(0,0,1024,512);x.fillStyle='#16120c';x.fillRect(24,24,976,464);
+      const g=x.createLinearGradient(0,0,1024,512);g.addColorStop(0,'#7fd4ff');g.addColorStop(.5,'#2f7fe0');g.addColorStop(1,'#5bbcff');
+      x.fillStyle=g;x.fillRect(0,0,1024,512);x.fillStyle='#0a1222';x.fillRect(24,24,976,464);
       if(img){x.save();x.beginPath();x.roundRect(52,52,272,408,10);x.clip();const s=Math.max(272/img.width,408/img.height);x.drawImage(img,52+(272-img.width*s)/2,52+(408-img.height*s)/2,img.width*s,img.height*s);x.restore();}
-      x.setLineDash([10,10]);x.strokeStyle='#c8932f';x.lineWidth=3;x.beginPath();x.moveTo(760,40);x.lineTo(760,472);x.stroke();x.setLineDash([]);
-      x.fillStyle='#f3cf6d';x.font='800 54px Manrope, sans-serif';x.fillText(info.headline,360,120);
-      x.fillStyle='#f4efe4';x.font='700 40px Manrope, sans-serif';const words=info.title.split(' ');let line='',y=200;
+      x.setLineDash([10,10]);x.strokeStyle='#2f7fe0';x.lineWidth=3;x.beginPath();x.moveTo(760,40);x.lineTo(760,472);x.stroke();x.setLineDash([]);
+      x.fillStyle='#7fd4ff';x.font='800 54px Manrope, sans-serif';x.fillText(info.headline,360,120);
+      x.fillStyle='#eaf2ff';x.font='700 40px Manrope, sans-serif';const words=info.title.split(' ');let line='',y=200;
       for(const w of words){if(x.measureText(line+' '+w).width>380&&line){x.fillText(line,360,y);y+=48;line=w;if(y>300)break;}else line=line?line+' '+w:w;}
       if(y<=300)x.fillText(line,360,y);
-      x.font='400 30px "DM Sans", sans-serif';x.fillStyle='#bdb5a4';x.fillText(info.date,360,400);
-      x.fillStyle='#f3cf6d';x.font='800 64px Manrope, sans-serif';x.textAlign='center';x.fillText(info.rating,880,270);x.font='600 24px "DM Sans", sans-serif';x.fillText('CineAnjos',880,330);x.textAlign='left';
+      x.font='400 30px "DM Sans", sans-serif';x.fillStyle='#a4b3c9';x.fillText(info.date,360,400);
+      x.fillStyle='#7fd4ff';x.font='800 64px Manrope, sans-serif';x.textAlign='center';x.fillText(info.rating,880,270);x.font='600 24px "DM Sans", sans-serif';x.fillText('CineAnjos',880,330);x.textAlign='left';
       t.needsUpdate=true;
     };
     draw();
@@ -91,7 +91,7 @@ function Ticket({info}:{info:TicketInfo}) {
     g.scale.setScalar(0.6+0.4*ease);
   });
   return <group ref={ref}>
-    <mesh><boxGeometry args={[3.2,1.6,0.06]}/><meshStandardMaterial attach="material-0" color="#c8932f" metalness={0.9} roughness={0.3}/><meshStandardMaterial attach="material-1" color="#c8932f" metalness={0.9} roughness={0.3}/><meshStandardMaterial attach="material-2" color="#c8932f" metalness={0.9} roughness={0.3}/><meshStandardMaterial attach="material-3" color="#c8932f" metalness={0.9} roughness={0.3}/><meshStandardMaterial attach="material-4" map={map} metalness={0.35} roughness={0.45}/><meshStandardMaterial attach="material-5" color="#e0b44c" metalness={0.95} roughness={0.2}/></mesh>
+    <mesh><boxGeometry args={[3.2,1.6,0.06]}/><meshStandardMaterial attach="material-0" color="#2f7fe0" metalness={0.9} roughness={0.3}/><meshStandardMaterial attach="material-1" color="#2f7fe0" metalness={0.9} roughness={0.3}/><meshStandardMaterial attach="material-2" color="#2f7fe0" metalness={0.9} roughness={0.3}/><meshStandardMaterial attach="material-3" color="#2f7fe0" metalness={0.9} roughness={0.3}/><meshStandardMaterial attach="material-4" map={map} metalness={0.35} roughness={0.45}/><meshStandardMaterial attach="material-5" color="#4aa8ff" metalness={0.95} roughness={0.2}/></mesh>
     <Sparkles count={24} scale={[4,2.4,1]} size={2} speed={0.5} color={WARM}/>
   </group>;
 }

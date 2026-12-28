@@ -93,7 +93,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
       { property: "og:image", content: "https://cineanjos.vercel.app/logo-cineanjos.png" },
-      { name: "theme-color", content: "#0b0a0f" },
+      { name: "theme-color", content: "#070d1c" },
       
     ],
     links: [
