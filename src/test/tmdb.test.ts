@@ -18,7 +18,8 @@ describe('TMDB request rules', () => {
     [{ kind: 'home', section: 'top_movies' }, '/3/discover/movie'],
     [{ kind: 'home', section: 'top_tv' }, '/3/discover/tv'],
     [{ kind: 'home', section: 'trending' }, '/3/trending/all/week'],
-    [{ kind: 'home', section: 'series' }, '/3/tv/popular'],
+    [{ kind: 'home', section: 'series' }, '/3/discover/tv'],
+    [{ kind: 'home', section: 'br_movies' }, '/3/discover/movie'],
     [{ kind: 'search', query: 'Cidade de Deus' }, '/3/search/multi'],
     [{ kind: 'detail', type: 'movie', id: 550 }, '/3/movie/550'],
     [{ kind: 'detail', type: 'tv', id: 1399 }, '/3/tv/1399'],
@@ -72,6 +73,12 @@ describe('Top 10 do Brasil', () => {
     const mv = tmdbRequest({ kind: 'home', section: 'top_movies' }, 'k').url;
     expect(mv.searchParams.get('watch_region')).toBe('BR');
     expect(mv.searchParams.get('with_release_type')).toBeNull();
+  });
+});
+describe('Produções brasileiras', () => {
+  it('filtra por país de origem Brasil', () => {
+    expect(tmdbRequest({ kind: 'home', section: 'series' }, 'k').url.searchParams.get('with_origin_country')).toBe('BR');
+    expect(tmdbRequest({ kind: 'home', section: 'br_movies' }, 'k').url.searchParams.get('with_origin_country')).toBe('BR');
   });
 });
 describe('TMDB locale rules', () => {

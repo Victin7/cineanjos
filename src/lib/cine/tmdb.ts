@@ -7,7 +7,7 @@ export const requestSchema = z.object({
   query: z.string().trim().max(120).optional(),
   id: z.number().int().positive().optional(),
   type: z.enum(['movie', 'tv']).optional(),
-  section: z.enum(['cinema', 'trending', 'series', 'top_movies', 'top_tv']).optional(),
+  section: z.enum(['cinema', 'trending', 'series', 'top_movies', 'top_tv', 'br_movies']).optional(),
   locale: z.enum(['pt-BR', 'en', 'es']).optional(),
 }).refine(v => v.kind !== 'detail' || (v.id !== undefined && v.type !== undefined), 'Título inválido');
 export type CatalogRequest = z.infer<typeof requestSchema>;
@@ -27,14 +27,22 @@ export function tmdbRequest(data: CatalogRequest, key: string, now = Date.now())
   else if (data.kind === 'detail') path = `${data.type}/${data.id}`;
   // "Em cartaz": only films with a Brazilian theatrical release in the last few weeks, not TMDB's loose now_playing list.
   else if (data.section === 'cinema') path = 'discover/movie';
-  else if (data.section === 'series') path = 'tv/popular';
+  // Brazilian productions: series and films made in Brazil, most popular first.
+  else if (data.section === 'series') path = 'discover/tv';
+  else if (data.section === 'br_movies') path = 'discover/movie';
   // Top 10 do Brasil: TMDB has no per-country chart, so rank what is on Brazilian streaming right now.
   else if (data.section === 'top_movies') path = 'discover/movie';
   else if (data.section === 'top_tv') path = 'discover/tv';
   const url = new URL(`https://api.themoviedb.org/3/${path}`);
   url.searchParams.set('language', providerLocale(resolveLocale(data.locale)));
   if (path === 'discover/movie' || path === 'search/multi' || path.startsWith('movie/')) url.searchParams.set('region', 'BR');
-  if (data.section === 'top_movies' || data.section === 'top_tv') {
+  if (data.section === 'series' || data.section === 'br_movies') {
+    url.searchParams.set('with_origin_country', 'BR');
+    url.searchParams.set('sort_by', 'popularity.desc');
+    url.searchParams.set('include_adult', 'false');
+    if (data.section === 'series') { url.searchParams.set('without_genres', '10767|10763'); url.searchParams.set('vote_count.gte', '5'); }
+    else { url.searchParams.set('primary_release_date.gte', isoDay(now - 3 * 365 * 86400000)); url.searchParams.set('primary_release_date.lte', isoDay(now)); url.searchParams.set('vote_count.gte', '10'); }
+  } else if (data.section === 'top_movies' || data.section === 'top_tv') {
     url.searchParams.set('watch_region', 'BR');
     // Main services Brazilians actually use: Netflix, Prime Video, Disney+, HBO Max, Globoplay, Apple TV, Paramount+.
     url.searchParams.set('with_watch_providers', '8|119|337|1899|307|350|531');
