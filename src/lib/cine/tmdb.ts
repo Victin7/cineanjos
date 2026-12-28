@@ -45,6 +45,8 @@ export function tmdbRequest(data: CatalogRequest, key: string, now = Date.now())
     url.searchParams.set('with_release_type', '3|2');
     url.searchParams.set('release_date.gte', isoDay(now - IN_THEATERS_DAYS * 86400000));
     url.searchParams.set('release_date.lte', isoDay(now + 86400000));
+    // Skips re-releases of old films (e.g. anniversary screenings) that TMDB lists as new BR releases.
+    url.searchParams.set('primary_release_date.gte', isoDay(now - 270 * 86400000));
     url.searchParams.set('sort_by', 'popularity.desc');
     url.searchParams.set('include_adult', 'false');
   }

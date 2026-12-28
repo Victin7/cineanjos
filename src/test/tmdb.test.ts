@@ -61,6 +61,7 @@ describe('Em cartaz', () => {
     expect(url.searchParams.get('with_release_type')).toBe('3|2');
     expect(url.searchParams.get('release_date.gte')).toBe('2026-11-23');
     expect(url.searchParams.get('release_date.lte')).toBe('2026-12-29');
+    expect(url.searchParams.get('primary_release_date.gte')).toBe('2026-04-02');
   });
 });
 describe('Top 10 do Brasil', () => {
