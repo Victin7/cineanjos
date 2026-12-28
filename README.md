@@ -72,6 +72,7 @@ O Letterboxd é ótimo para filmes, mas deixa lacunas que o CineAnjos quer preen
 - **Ingresso dourado 3D** ao registrar um filme
 - 3D carregado sob demanda, versão estática em aparelhos fracos e respeito ao "reduzir movimento"
 - **Visual Neon Noir** (dez/2026): cabeçalho de vidro que encolhe ao rolar, destaque em carrossel com deslize no celular, trilhos de pôsteres arrastáveis, **Top 10 da semana** com números gigantes, seções que surgem ao rolar
+- **Tema Azul Futurista** (dez/2026): fundo azul-marinho com grade sutil, azul elétrico e ciano no lugar do dourado, cantos de HUD e brilho neon
 - **Feito para o celular**: barra de navegação flutuante com busca no centro, janelas que sobem de baixo (bottom sheet), reações com explosão de partículas e vibração leve
 
 ### Fase 6 (parte 1) — Descoberta inspirada nos melhores · ✅
