@@ -1,0 +1,10 @@
+ALTER TABLE public.profiles ADD COLUMN locale text DEFAULT NULL CHECK (locale IN ('pt-BR','en','es'));
+ALTER TABLE public.titles ADD COLUMN localized_details jsonb NOT NULL DEFAULT '{}';
+ALTER TABLE public.tmdb_catalog_cache ADD COLUMN localized_entries jsonb NOT NULL DEFAULT '{}';
+ALTER TABLE public.tmdb_season_cache ADD COLUMN localized_entries jsonb NOT NULL DEFAULT '{}';
+CREATE TABLE public.tmdb_translation_cache (resource_key text NOT NULL, locale text NOT NULL CHECK (locale IN ('pt-BR','en','es')), source_text text NOT NULL, translated_text text NOT NULL, updated_at timestamptz NOT NULL DEFAULT now(), PRIMARY KEY(resource_key,locale));
+GRANT ALL ON public.tmdb_translation_cache TO service_role;
+ALTER TABLE public.tmdb_translation_cache ENABLE ROW LEVEL SECURITY;
+COMMENT ON COLUMN public.titles.details IS 'DEPRECATED: localized detail reads use localized_details keyed by locale; retained for existing clients';
+COMMENT ON COLUMN public.tmdb_catalog_cache.titles IS 'DEPRECATED: localized reads use localized_entries keyed by locale; retained for existing clients';
+COMMENT ON COLUMN public.tmdb_season_cache.details IS 'DEPRECATED: localized reads use localized_entries keyed by locale; retained for existing clients';
