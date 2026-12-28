@@ -65,3 +65,24 @@ const Scenes=lazy(()=>import('./scene-3d'));
 const TicketScene=lazy(()=>import('./scene-3d').then(m=>({default:m.Ticket3D})));
 export {Scenes as LazyLogo3D,TicketScene as LazyTicket3D};
 export function Lazy({children,fallback}:{children:ReactNode;fallback:ReactNode}){return <Suspense fallback={fallback}>{children}</Suspense>;}
+
+/** Fades/slides children in the first time they scroll into view. */
+export function Reveal({children,className='',as:Tag='div',delay=0}:{children:ReactNode;className?:string;as?:'div'|'section';delay?:number}) {
+  const ref=useRef<HTMLElement>(null);const [shown,setShown]=useState(false);
+  useEffect(()=>{const el=ref.current;if(!el)return;if(!('IntersectionObserver' in window)){setShown(true);return;}
+    const io=new IntersectionObserver(([e])=>{if(e?.isIntersecting){setShown(true);io.disconnect();}},{rootMargin:'0px 0px -8% 0px'});io.observe(el);return()=>io.disconnect();},[]);
+  return <Tag ref={ref as never} className={`reveal ${className}`} data-shown={shown} style={delay?{transitionDelay:`${delay}ms`}:undefined}>{children}</Tag>;
+}
+/** Tiny vibration on phones that support it. */
+export function haptic(ms=8){try{if(typeof navigator!=='undefined'&&'vibrate' in navigator&&matchMedia('(pointer: coarse)').matches)navigator.vibrate(ms);}catch{/* ignore */}}
+/** Spawns a short particle burst at the element (used by reactions and watchlist). */
+export function burst(el:HTMLElement|null,glyph='✦') {
+  if(!el||typeof window==='undefined'||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  const host=document.createElement('span');host.className='burst';host.setAttribute('aria-hidden','true');
+  for(let i=0;i<8;i++){const p=document.createElement('i');const a=(Math.PI*2*i)/8+Math.random()*.4;const d=26+Math.random()*16;p.style.setProperty('--bx',`${Math.cos(a)*d}px`);p.style.setProperty('--by',`${Math.sin(a)*d}px`);p.textContent=i%2?glyph:'•';host.appendChild(p);}
+  el.appendChild(host);window.setTimeout(()=>host.remove(),700);
+}
+/** Sets data-scrolled on <html> so the header can shrink into glass. */
+export function useScrollState() {
+  useEffect(()=>{let raf=0;const f=()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>{document.documentElement.dataset['scrolled']=String(window.scrollY>24);});};f();window.addEventListener('scroll',f,{passive:true});return()=>{window.removeEventListener('scroll',f);cancelAnimationFrame(raf);};},[]);
+}
