@@ -308,3 +308,12 @@ body{background:
 }
 @media(max-width:380px){.brand span:last-child{font-size:19px}.hero h1{font-size:30px}}
 @media(max-width:600px){body:has(.auth-page) .mobile-bottom,body:has(.auth-overlay) .mobile-bottom{display:none}body:has(.auth-page){padding-bottom:var(--safe-b)}}
+/* card "Quais streamings você assina?": logos não invadem o texto */
+.services-cta-logos{flex-shrink:0}
+.services-cta>span:not(.services-cta-logos){min-width:0}
+@media(max-width:600px){
+  .services-cta{display:grid;grid-template-columns:1fr auto;grid-template-areas:"logos arrow" "text arrow";align-items:center;gap:12px 14px;padding:16px}
+  .services-cta-logos{grid-area:logos}.services-cta-logos img{width:32px;height:32px;margin-left:-8px}
+  .services-cta>span:not(.services-cta-logos){grid-area:text}.services-cta>svg{grid-area:arrow;margin:0}
+  .services-cta strong{font-size:15px}
+}
