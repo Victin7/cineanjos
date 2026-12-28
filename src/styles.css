@@ -307,3 +307,4 @@ body{background:
   .modal-overlay{align-items:end}
 }
 @media(max-width:380px){.brand span:last-child{font-size:19px}.hero h1{font-size:30px}}
+@media(max-width:600px){body:has(.auth-page) .mobile-bottom,body:has(.auth-overlay) .mobile-bottom{display:none}body:has(.auth-page){padding-bottom:var(--safe-b)}}
