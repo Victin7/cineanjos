@@ -74,6 +74,14 @@ O Letterboxd é ótimo para filmes, mas deixa lacunas que o CineAnjos quer preen
 - **Visual Neon Noir** (dez/2026): cabeçalho de vidro que encolhe ao rolar, destaque em carrossel com deslize no celular, trilhos de pôsteres arrastáveis, **Top 10 da semana** com números gigantes, seções que surgem ao rolar
 - **Feito para o celular**: barra de navegação flutuante com busca no centro, janelas que sobem de baixo (bottom sheet), reações com explosão de partículas e vibração leve
 
+### Fase 6 (parte 1) — Descoberta inspirada nos melhores · ✅
+- **Onde assistir no Brasil** em destaque na página do título (streaming primeiro, aluguel e compra depois)
+- **Meus streamings**: escolha o que você assina; o CineAnjos destaca "Disponível no seu Netflix" e monta a fileira **Nos seus streamings** (inspirado no JustWatch)
+- **Registro com um toque**: botão + central no celular e "Registrar" no topo do computador, com busca instantânea (inspirado no Letterboxd)
+- **Prévia ao segurar o pôster** (ou botão ⓘ no computador): sinopse, notas, onde assistir e ações sem sair da lista (inspirado na Netflix)
+- **Escolha do dia**: um título bem avaliado por dia, igual para todos, com "por que ver" (inspirado no MUBI)
+- **Continuar assistindo**: suas séries em andamento com o último episódio visto (para quem ficou sem o TV Time)
+
 ### Fase 5 — Tempo real
 - Feed ao vivo
 - **Termômetro de estreia**: gráfico ao vivo da nota média nas primeiras 48h
