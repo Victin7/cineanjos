@@ -23,8 +23,8 @@ function PosterWall(){
   const {data}=useQuery({queryKey:['catalog','home-wall',currentLocale()],queryFn:()=>catalog({data:{kind:'home',section:'trending',locale:currentLocale()}}),staleTime:3600000});
   const posters=(data?.titles||[]).filter(x=>x.poster_path).slice(0,18);
   if(!posters.length)return <div className="auth-wall" aria-hidden/>;
-  const cols=[0,1,2].map(c=>posters.filter((_,i)=>i%3===c));
-  return <div className="auth-wall" aria-hidden>{cols.map((col,c)=><div key={c} className="auth-wall-col" style={{animationDuration:`${38+c*9}s`,animationDirection:c===1?'reverse':'normal'}}>{[...col,...col].map((p,i)=><img key={i} src={image(p.poster_path,'w342')} alt="" loading="lazy"/>)}</div>)}</div>;
+  const cols=[0,1,2,3,4].map(c=>Array.from({length:8},(_,i)=>posters[(i+c*3)%posters.length]!));
+  return <div className="auth-wall" aria-hidden>{cols.map((col,c)=><div key={c} className="auth-wall-col" style={{animationDuration:`${50+c*7}s`,animationDirection:c%2?'reverse':'normal'}}>{[...col,...col].map((p,i)=><img key={i} src={image(p.poster_path,'w342')} alt="" decoding="async"/>)}</div>)}</div>;
 }
 
 export function AuthForm({modal=false,onClose,initialMode='login'}:{modal?:boolean;onClose?:()=>void;initialMode?:Mode}){
