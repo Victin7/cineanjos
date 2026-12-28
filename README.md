@@ -81,6 +81,7 @@ O Letterboxd é ótimo para filmes, mas deixa lacunas que o CineAnjos quer preen
 - **Prévia ao segurar o pôster** (ou botão ⓘ no computador): sinopse, notas, onde assistir e ações sem sair da lista (inspirado na Netflix)
 - **Escolha do dia**: um título bem avaliado por dia, igual para todos, com "por que ver" (inspirado no MUBI)
 - **Continuar assistindo**: suas séries em andamento com o último episódio visto (para quem ficou sem o TV Time)
+- **Login com Google** ou e-mail, numa tela nova com parede de pôsteres, username verificado ao vivo, medidor de força da senha e "esqueci minha senha"; páginas de Privacidade e Termos de Uso
 
 ### Fase 5 — Tempo real
 - Feed ao vivo
